@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>GARTOLAxits EXTREME</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Rajdhani',sans-serif;}
+
+body{
+height:100vh;
+background:#040000;
+color:#fff;
+overflow:hidden;
+}
+
+/* LOGIN */
+
+.login-screen{
+position:fixed;
+inset:0;
+background:#040000;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.login-box{
+width:280px;
+padding:22px;
+background:#070000;
+border:1px solid rgba(255,0,0,.3);
+box-shadow:0 0 40px rgba(255,0,0,.25);
+text-align:center;
+}
+
+.login-box h2{
+color:#ff2b2b;
+margin-bottom:15px;
+letter-spacing:3px;
+}
+
+.login-box input{
+width:100%;
+margin:6px 0;
+padding:10px;
+background:#120000;
+border:none;
+color:white;
+outline:none;
+}
+
+.login-box button{
+width:100%;
+padding:10px;
+margin-top:10px;
+background:#ff2b2b;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.error{
+margin-top:8px;
+color:#ff4444;
+display:none;
+font-size:13px;
+}
+
+/* GRID HUD */
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+linear-gradient(rgba(255,0,0,.05) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,0,0,.05) 1px,transparent 1px);
+background-size:30px 30px;
+}
+
+/* LOGO */
+
+.logo{
+position:absolute;
+top:15px;
+left:50%;
+transform:translateX(-50%);
+letter-spacing:5px;
+color:#ff2b2b;
+font-size:20px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%,100%{opacity:.6}
+50%{opacity:1}
+}
+
+/* PANEL */
+
+.panel{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:min(95vw,650px);
+height:min(85vh,460px);
+background:#070000;
+border:1px solid rgba(255,0,0,.3);
+border-radius:8px;
+box-shadow:
+0 0 60px rgba(255,0,0,.2),
+inset 0 0 25px rgba(255,0,0,.15);
+display:flex;
+overflow:hidden;
+visibility:hidden;
+}
+
+/* SCAN */
+
+.panel::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(
+transparent,
+rgba(255,0,0,.15),
+transparent);
+animation:scan 4s linear infinite;
+pointer-events:none;
+}
+
+@keyframes scan{
+0%{transform:translateY(-100%)}
+100%{transform:translateY(100%)}
+}
+
+.sidebar{
+width:160px;
+background:#050000;
+border-right:1px solid rgba(255,0,0,.25);
+padding:14px;
+}
+
+.tab{
+padding:12px;
+margin-bottom:6px;
+cursor:pointer;
+color:#777;
+border-left:2px solid transparent;
+transition:.2s;
+}
+
+.tab.active{
+color:#fff;
+border-left:2px solid #ff2b2b;
+background:rgba(255,0,0,.12);
+}
+
+.content{
+flex:1;
+padding:15px;
+overflow:auto;
+}
+
+.card{
+margin-bottom:14px;
+padding:12px;
+background:#0b0000;
+border:1px solid rgba(255,0,0,.2);
+border-radius:6px;
+}
+
+.card h3{
+color:#ff3b3b;
+margin-bottom:10px;
+}
+
+.energy{
+height:4px;
+background:#220000;
+margin-bottom:10px;
+overflow:hidden;
+}
+
+.energy span{
+display:block;
+height:100%;
+width:60%;
+background:#ff2b2b;
+animation:energy 2s linear infinite;
+}
+
+@keyframes energy{
+0%{transform:translateX(-100%)}
+100%{transform:translateX(200%)}
+}
+
+.option{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#140000;
+padding:9px;
+margin-bottom:7px;
+border-radius:4px;
+}
+
+.toggle{
+width:40px;
+height:20px;
+background:#1a0000;
+border-radius:20px;
+position:relative;
+cursor:pointer;
+}
+
+.toggle::before{
+content:"";
+position:absolute;
+width:16px;
+height:16px;
+top:2px;
+left:2px;
+background:#ff2b2b;
+border-radius:50%;
+transition:.25s;
+}
+
+.toggle.active{
+background:#ff2b2b;
+}
+
+.toggle.active::before{
+left:22px;
+background:white;
+}
+
+.holo{
+animation:holo 1s infinite alternate;
+}
+
+@keyframes holo{
+from{box-shadow:0 0 5px #ff2b2b}
+to{box-shadow:0 0 20px #ff2b2b}
+}
+
+input[type=range]{
+width:100%;
+accent-color:#ff2b2b;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+<div class="login-box">
+<h2>ACCESS</h2>
+<input id="user" placeholder="Login">
+<input id="pass" type="password" placeholder="Senha">
+<button id="loginBtn">Confirmar</button>
+<div class="error" id="errorMsg">Login ou senha errados</div>
+</div>
+</div>
+
+<div class="logo">GARTOLAxits</div>
+
+<div class="panel" id="panel">
+
+<div class="sidebar">
+<div class="tab active" data-target="aim">Aim</div>
+<div class="tab" data-target="visual">Visual</div>
+<div class="tab" data-target="esp">ESP</div>
+<div class="tab" data-target="player">Player</div>
+<div class="tab" data-target="weapon">Weapon</div>
+</div>
+
+<div class="content" id="content">
+
+<div class="card" id="aim">
+<h3>Aim System</h3>
+<div class="energy"><span></span></div>
+<div class="option">Aim Assist<div class="toggle"></div></div>
+<div class="option">Aim Lock<div class="toggle"></div></div>
+<input type="range">
+</div>
+
+<div class="card" id="visual">
+<h3>Visual Core</h3>
+<div class="energy"><span></span></div>
+<div class="option">Holograma<div class="toggle" id="holoToggle"></div></div>
+<input type="range">
+</div>
+
+<div class="card" id="esp">
+<h3>ESP Module</h3>
+<div class="energy"><span></span></div>
+<div class="option">ESP Player<div class="toggle"></div></div>
+<div class="option">Line ESP<div class="toggle"></div></div>
+<div class="option">Box ESP<div class="toggle"></div></div>
+</div>
+
+<div class="card" id="player">
+<h3>Player</h3>
+<div class="energy"><span></span></div>
+<div class="option">Radar View<div class="toggle"></div></div>
+</div>
+
+<div class="card" id="weapon">
+<h3>Weapon</h3>
+<div class="energy"><span></span></div>
+<div class="option">Fast Switch UI<div class="toggle"></div></div>
+<div class="option">No Recoil UI<div class="toggle"></div></div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* LOGIN */
+document.getElementById("loginBtn").onclick=function(){
+
+const user=document.getElementById("user").value.trim();
+const pass=document.getElementById("pass").value.trim();
+
+if(user==="gartola" && pass==="xits"){
+document.getElementById("loginScreen").style.display="none";
+document.getElementById("panel").style.visibility="visible";
+}else{
+document.getElementById("errorMsg").style.display="block";
+}
+
+};
+
+/* TOGGLES */
+document.querySelectorAll(".toggle").forEach(t=>{
+t.onclick=()=>t.classList.toggle("active");
+});
+
+/* HOLOGRAMA */
+const holo=document.getElementById("holoToggle");
+const panel=document.querySelector(".panel");
+
+holo.onclick=()=>{
+holo.classList.toggle("active");
+panel.classList.toggle("holo");
+};
+
+/* NAV */
+const tabs=document.querySelectorAll(".tab");
+const content=document.getElementById("content");
+
+tabs.forEach(tab=>{
+tab.onclick=()=>{
+tabs.forEach(t=>t.classList.remove("active"));
+tab.classList.add("active");
+
+const el=document.getElementById(tab.dataset.target);
+
+content.scrollTo({
+top:el.offsetTop-10,
+behavior:"smooth"
+});
+};
+});
+
+</script>
+
+</body>
+</html>
